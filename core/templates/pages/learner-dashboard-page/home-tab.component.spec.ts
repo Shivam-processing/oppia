@@ -266,6 +266,38 @@ describe('Home tab Component', () => {
     }
   );
 
+  it('should render the community lessons link in the empty suggestions section', () => {
+    component.continueWhereYouLeftOffList = component.currentGoals;
+    fixture.detectChanges();
+
+    spyOn(MockTranslatePipe.prototype, 'transform').and.callFake(
+      (value: string) => {
+        if (
+          value === 'I18N_LEARNER_DASHBOARD_EMPTY_SUGGESTED_FOR_YOU_SECTION'
+        ) {
+          return (
+            'Explore our ' +
+            '<a href="/community-library">Community Lessons</a>'
+          );
+        }
+        return value;
+      }
+    );
+
+    component.untrackedTopics = {};
+    component.continueWhereYouLeftOffList = [];
+    fixture.detectChanges();
+
+    const element: HTMLElement = fixture.nativeElement;
+    const link = element.querySelector<HTMLAnchorElement>(
+      '.empty-suggested-for-you-section a'
+    );
+
+    expect(link).not.toBeNull();
+    expect(link?.getAttribute('href')).toBe('/community-library');
+    expect(link?.textContent).toBe('Community Lessons');
+  });
+
   it('should get the correct number of stories that have available story nodes to recommend', () => {
     expect(component.storySummariesWithAvailableNodes).toEqual(new Set(['1']));
   });
