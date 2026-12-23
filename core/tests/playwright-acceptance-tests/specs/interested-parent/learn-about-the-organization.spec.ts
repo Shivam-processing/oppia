@@ -36,6 +36,11 @@ test.describe('Interested Parent', function () {
     // Visit splash page.
     await parentUser.navigateToSplashPageAsLoggedOutUser();
     await parentUser.waitForPageToFullyLoad();
+    // Demo only: deliberately trigger a screenshot mismatch.
+    await parentUser.page.addStyleTag({
+      content: 'html { filter: invert(1) !important; }',
+    });
+
     await parentUser.expectScreenshotToMatch('homePage');
 
     // Visit the About Oppia page from navbar.
